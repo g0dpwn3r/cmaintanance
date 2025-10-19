@@ -22,15 +22,12 @@ if (!defined('ABSPATH')) {
 function activate_maintenance_mode() {
     // Get the maintenance mode setting. `get_option` will return false if the option doesn't exist.
     $maintenance_mode_active = get_option('maintenance_mode_active');
-    error_log('Maintenance Mode: maintenance_mode_active option value is: ' . var_export($maintenance_mode_active, true));
 
     // Check if the current user can manage options (i.e., is an administrator).
     $is_admin = current_user_can('manage_options');
-    error_log('Maintenance Mode: Is current user an admin? ' . var_export($is_admin, true));
 
     // Check if maintenance mode is active AND the user is not a logged-in administrator.
     if ($maintenance_mode_active && !$is_admin) {
-        error_log('Maintenance Mode: Condition met. Displaying maintenance page.');
         // Output the maintenance page HTML.
         echo '<!DOCTYPE html>
 <html lang="en">
@@ -86,7 +83,7 @@ function activate_maintenance_mode() {
         // Stop WordPress from loading the rest of the site.
         exit();
     } else {
-        error_log('Maintenance Mode: Condition not met. Site will be displayed normally.');
+        // Site will be displayed normally.
     }
 }
 add_action('template_redirect', 'activate_maintenance_mode');
